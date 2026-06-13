@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>张菡恩 Space</title>
+  <meta name="description" content="张菡恩的剪辑实习生作品集，可立即到岗，实习六个月以上。">
+  <style>
+    :root {
+      --blue: #2463eb;
+      --blue-deep: #153ea7;
+      --blue-soft: #eef5ff;
+      --pink: #f43f72;
+      --green: #0f766e;
+      --ink: #111827;
+      --text: #52657d;
+      --muted: #5f6f86;
+      --line: #dbe4f0;
+      --bg: #fbfdff;
+      --section: #eef4fa;
+      --card: rgba(255, 255, 255, .94);
+      --shadow: 0 24px 70px rgba(29, 57, 104, .14);
+      --soft-shadow: 0 18px 45px rgba(29, 57, 104, .05);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 16% 10%, rgba(105, 173, 255, .30), transparent 34rem),
+        radial-gradient(circle at 88% 9%, rgba(244, 63, 114, .14), transparent 30rem),
+        linear-gradient(180deg, #fbfdff 0%, #f6f9fe 44%, #eef4fa 100%);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    body.night {
+      --bg: #08111f;
+      --section: #101a2b;
+      --card: rgba(15, 23, 42, .92);
+      --ink: #f8fbff;
+      --text: #c7d4e7;
+      --muted: #9fb0c7;
+      --line: rgba(219, 228, 240, .18);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 16% 10%, rgba(36, 99, 235, .34), transparent 34rem),
+        radial-gradient(circle at 88% 9%, rgba(244, 63, 114, .18), transparent 30rem),
+        linear-gradient(180deg, #08111f 0%, #101a2b 44%, #0c1627 100%);
+    }
+
+    body.night .site-header.is-scrolled,
+    body.night .profile-card,
+    body.night .education-panel,
+    body.night .contact-card,
+    body.night .music-pill,
+    body.night .back-home-button {
+      background: rgba(15, 23, 42, .9);
+      color: var(--ink);
+      border-color: rgba(255,255,255,.12);
+    }
+
+    body.night .identity-card,
+    body.night .identity-card:nth-child(even),
+    body.night .school-card,
+    body.night .internship-card,
+    body.night .side-project {
+      background: rgba(15, 23, 42, .88);
+      color: var(--ink);
+    }
+
+    body.night .contact-section,
+    body.night footer,
+    body.night .soft-band {
+      background: #101a2b;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(18px, 3vw, 42px);
+      min-height: 82px;
+      padding: 0 clamp(22px, 5vw, 76px);
+      color: #fff;
+      border-bottom: 1px solid transparent;
+      backdrop-filter: blur(18px);
+      transition: background .25s ease, box-shadow .25s ease, color .25s ease;
+    }
+
+    .site-header.is-scrolled {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .92);
+      border-bottom-color: rgba(219, 228, 240, .86);
+      box-shadow: 0 12px 35px rgba(37, 60, 96, .08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6fb6ff, var(--blue));
+      box-shadow: 0 0 0 8px rgba(36, 99, 235, .08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 3vw, 32px);
+      color: rgba(255, 255, 255, .88);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .is-scrolled .nav {
+      color: var(--muted);
+    }
+
+    .nav a {
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 3px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0;
+      transform: scaleX(.4);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after {
+      opacity: .9;
+      transform: scaleX(1);
+    }
+
+    main { overflow: hidden; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(420px, 1fr) minmax(400px, clamp(430px, 34vw, 520px));
+      grid-template-rows: auto auto minmax(0, 1fr);
+      gap: clamp(22px, 4vw, 60px);
+      align-items: start;
+      min-height: 100svh;
+      padding: clamp(74px, 7vh, 92px) clamp(24px, 5vw, 76px) clamp(50px, 5vh, 66px);
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(8,17,35,.32), rgba(8,17,35,.12) 45%, rgba(8,17,35,.48)),
+        url("./hero-background.jpg") center 52% / cover,
+        radial-gradient(circle at 20% 24%, rgba(255,255,255,.38), transparent 18rem),
+        linear-gradient(135deg, #5aa7ff 0%, #8bb8ff 44%, #ff6c9b 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(12,22,42,.18), rgba(12,22,42,.12) 52%, rgba(12,22,42,.54)),
+        radial-gradient(circle at 28% 32%, rgba(255, 255, 255, .22) 0 2px, transparent 3px) 0 0 / 54px 54px;
+      pointer-events: none;
+    }
+
+    .hero > :not(.bubble-field):not(.cursor-trail-layer) {
+      position: relative;
+    }
+
+    .bubble-field,
+    .cursor-trail-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .bubble-field {
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .cursor-trail-layer {
+      position: fixed;
+      z-index: 170;
+      overflow: visible;
+    }
+
+    .bubble-field span {
+      position: absolute;
+      bottom: -44px;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border: 1px solid rgba(220,244,255,.55);
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255,255,255,.9), rgba(255,255,255,.22) 34%, rgba(94,208,176,.16) 68%),
+        rgba(105,173,255,.2);
+      box-shadow: 0 0 20px rgba(105,173,255,.22);
+      opacity: 0;
+      animation: bubbleRise var(--duration) linear infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes bubbleRise {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.72); }
+      12% { opacity: .68; }
+      72% { opacity: .48; }
+      100% { opacity: 0; transform: translate3d(var(--drift), calc(-100vh - 90px), 0) scale(1.28); }
+    }
+
+    .hero-particles span {
+      position: absolute;
+      z-index: 1;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.42);
+    }
+
+    .hero-particles span:nth-child(1) { top: 22%; left: 18%; }
+    .hero-particles span:nth-child(2) { top: 42%; left: 7%; }
+    .hero-particles span:nth-child(3) { top: 17%; right: 5%; }
+    .hero-particles span:nth-child(4) { right: 8%; bottom: 20%; }
+    .hero-particles span:nth-child(5) { bottom: 12%; left: 40%; background: rgba(36,99,235,.5); }
+    .hero-particles span:nth-child(6) { top: 32%; left: 41%; background: rgba(245,158,11,.5); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bubble-field { display: none; }
+    }
+
+    .sun-badge {
+      position: relative;
+      z-index: 5;
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+      align-self: end;
+      margin-top: clamp(54px, 9.5vh, 100px);
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--blue);
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 16px 35px rgba(6, 21, 45, .14);
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .visitor-pill {
+      position: relative;
+      z-index: 5;
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      align-self: end;
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      margin-top: clamp(54px, 9.5vh, 100px);
+      color: var(--blue);
+      background: transparent;
+      font-weight: 800;
+    }
+
+    .visitor-pill strong {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid rgba(255,255,255,.92);
+      border-radius: 999px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 16px 35px rgba(6,21,45,.14);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .visitor-pill strong::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-right: 10px;
+      border-radius: 999px;
+      background: #10b981;
+    }
+
+    .hero-panel {
+      position: relative;
+      z-index: 1;
+      grid-column: 2;
+      grid-row: 2;
+      align-self: start;
+      justify-self: end;
+      width: min(100%, clamp(430px, 34vw, 520px));
+      margin-top: clamp(12px, 2.8vh, 34px);
+    }
+
+    .profile-card {
+      min-height: 0;
+      padding: clamp(22px, 1.8vw, 30px);
+      border: 1px solid var(--line);
+      border-top: 5px solid transparent;
+      border-radius: 26px;
+      color: var(--ink);
+      background: linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(90deg, var(--blue), #7a4ff6, var(--pink)) border-box;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-pill {
+      display: inline-flex;
+      min-height: 31px;
+      align-items: center;
+      margin: 0 0 14px;
+      padding: 5px 13px;
+      border: 1px solid #abd0ff;
+      border-radius: 999px;
+      color: var(--blue-deep);
+      background: #eaf3ff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hello {
+      margin: 0;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(44px, 4.1vw, 58px);
+      line-height: 1;
+      letter-spacing: 0;
+      color: transparent;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .school-lines {
+      display: grid;
+      gap: 4px;
+      margin: 14px 0 16px;
+      color: var(--text);
+      font-weight: 760;
+    }
+
+    .hero-chips,
+    .tag-row,
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hero-chips span,
+    .tag-row span,
+    .skill-cloud span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      color: #445268;
+      background: #f2f6fb;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 850;
+      transition: transform .22s ease, color .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .hero-chips span:hover,
+    .tag-row span:hover,
+    .skill-cloud span:hover {
+      color: #0f3a7a;
+      background: linear-gradient(135deg, #e8f7ff, #ddfff3);
+      border-color: #8ed8ff;
+      box-shadow: 0 14px 30px rgba(36,99,235,.18);
+      transform: translateY(-4px) scale(1.08);
+    }
+
+    .hero-stats,
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .hero-stat,
+    .metric-grid div {
+      min-width: 0;
+      min-height: 52px;
+      padding: 7px 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--soft);
+      text-align: center;
+    }
+
+    .hero-stat strong,
+    .metric-grid strong {
+      display: block;
+      color: var(--blue);
+      font-size: clamp(20px, 2.2vw, 25px);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .hero-stat span,
+    .metric-grid span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .hero-note {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .scroll-cue {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(18px, 3vh, 32px);
+      z-index: 150;
+      display: grid;
+      width: max-content;
+      gap: 5px;
+      justify-items: center;
+      align-content: center;
+      color: #fff;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      font-weight: 850;
+      line-height: 1;
+      text-shadow: 0 3px 12px rgba(0,0,0,.42);
+      transform: translateX(-50%);
+      animation: scrollCueFloat 1.8s ease-in-out infinite;
+      transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    .scroll-cue.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .scroll-cue span {
+      display: block;
+      font-size: 13px;
+    }
+
+    .scroll-cue b,
+    .scroll-cue span:last-child {
+      display: block;
+      font-size: 26px;
+      line-height: .62;
+    }
+
+    @keyframes scrollCueFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    .section {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+      padding: clamp(54px, 7vw, 92px) 0;
+      scroll-margin-top: 88px;
+    }
+
+    .section-eyebrow {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 950;
+      letter-spacing: .14em;
+      text-align: center;
+    }
+
+    .section-title {
+      margin: 0 0 34px;
+      font-size: clamp(34px, 5vw, 48px);
+      line-height: 1.08;
+      text-align: center;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .identity-card {
+      min-height: 428px;
+      padding: 26px 22px;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: var(--soft-shadow);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .identity-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 34px 86px rgba(29, 57, 104, .16);
+    }
+
+    .identity-card:nth-child(even) {
+      background: #f4f7fb;
+    }
+
+    .identity-card .emoji,
+    .panel-head .emoji,
+    .project-icon,
+    .contact-icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: var(--blue-soft);
+      font-size: 26px;
+    }
+
+    .identity-card h3 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .identity-card .role-label {
+      margin: 5px 0 13px;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .identity-card p {
+      margin: 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .soft-band {
+      background: rgba(238, 244, 250, .72);
+    }
+
+    .panels {
+      display: grid;
+      gap: 28px;
+    }
+
+    .education-panel {
+      padding: clamp(24px, 2.5vw, 34px);
+      border: 1px solid #dce5f0;
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: 0 24px 70px rgba(29, 57, 104, .08);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .panel-head h3 {
+      margin: 0;
+      font-size: 27px;
+    }
+
+    .school-card {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 138px;
+      gap: 22px;
+      align-items: center;
+      padding: 24px;
+      border-radius: 16px;
+      background: #f9fbff;
+      border: 1px solid #dce6f2;
+    }
+
+    .logo-bubble {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--pink));
+      font-weight: 950;
+      box-shadow: 0 16px 32px rgba(36, 99, 235, .22);
+    }
+
+    .school-card h4,
+    .internship-card h4 {
+      margin: 0 0 5px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .school-card p,
+    .internship-card p,
+    .project-card p,
+    .contact-card p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .school-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .school-tags span {
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: var(--green);
+      background: #dcfce7;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .period {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .internship-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .internship-card {
+      position: relative;
+      padding: 22px;
+      border: 1px solid #dce6f2;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+    }
+
+    .internship-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      width: auto;
+      height: 4px;
+      background: var(--blue);
+    }
+
+    .internship-card:nth-child(2)::before { background: #7c3aed; }
+    .internship-card:nth-child(3)::before { background: var(--pink); }
+
+    .internship-card .date {
+      display: inline-flex;
+      margin: 10px 0 16px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--blue-deep);
+      background: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .internship-card ul,
+    .project-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .internship-card li,
+    .project-card li {
+      margin-bottom: 8px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .project-stack {
+      display: grid;
+      gap: 28px;
+    }
+
+    .project-card {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-project {
+      position: relative;
+      min-height: 660px;
+      padding: 42px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 91% 13%, rgba(255,255,255,.12) 0, rgba(255,255,255,.12) 92px, transparent 94px),
+        radial-gradient(circle at 5% 100%, rgba(255,255,255,.08) 0, rgba(255,255,255,.08) 96px, transparent 98px),
+        linear-gradient(135deg, #ff244d 0%, #ff5e6b 100%);
+      overflow: hidden;
+    }
+
+    .feature-project > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-project::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -120px auto;
+      width: 290px;
+      height: 290px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.18);
+    }
+
+    .project-card h3 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.18;
+    }
+
+    .feature-project h3 {
+      max-width: calc(100% - 124px);
+    }
+
+    .feature-project p,
+    .feature-project ul {
+      color: rgba(255,255,255,.88);
+    }
+
+    .feature-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 26px 0;
+    }
+
+    .feature-metrics span {
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      font-weight: 900;
+    }
+
+    .project-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 24px 0;
+    }
+
+    .project-stats span {
+      min-width: 0;
+      padding: 12px 8px;
+      border-radius: 14px;
+      color: rgba(255,255,255,.82);
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.18);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .project-stats strong {
+      display: block;
+      color: #fff;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .project-avatar {
+      position: absolute;
+      top: 44px;
+      right: 44px;
+      z-index: 0;
+      display: grid;
+      place-items: center;
+      width: 86px;
+      height: 86px;
+      border: 5px solid rgba(255,255,255,.58);
+      border-radius: 999px;
+      background: rgba(255,255,255,.18);
+      box-shadow: 0 16px 35px rgba(6,21,45,.16);
+      font-size: 36px;
+      backdrop-filter: blur(12px);
+    }
+
+    .project-button {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      margin-top: 28px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      color: #ff244d;
+      background: #fff;
+      font-size: 17px;
+      font-weight: 950;
+    }
+
+    .side-project {
+      min-height: 304px;
+      padding: 30px;
+      background: #eef4fb;
+      border: 1px solid #d7e2ef;
+    }
+
+    .side-project .kicker {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: .12em;
+    }
+
+
+    .contact-section {
+      width: 100%;
+      max-width: none;
+      padding: clamp(78px, 8vw, 116px) 24px clamp(88px, 8vw, 128px);
+      background: var(--section);
+    }
+
+    .contact-inner {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px;
+    }
+
+    .contact-card {
+      min-height: 500px;
+      padding: clamp(34px, 3.5vw, 44px);
+      border: 1px solid #d9e4f0;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 24px 68px rgba(29, 57, 104, .06);
+    }
+
+    .contact-card h3 {
+      margin: 0 0 24px;
+      font-size: 28px;
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row a,
+    .contact-row strong {
+      color: var(--blue);
+      font-size: 18px;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .qr-standin {
+      display: grid;
+      place-items: center;
+      width: min(260px, 100%);
+      aspect-ratio: 1;
+      margin: 28px auto 18px;
+      border-radius: 24px;
+      color: var(--blue-deep);
+      background:
+        linear-gradient(90deg, rgba(36,99,235,.12) 50%, transparent 50%) 0 0 / 28px 28px,
+        linear-gradient(rgba(36,99,235,.12) 50%, transparent 50%) 0 0 / 28px 28px,
+        #f7faff;
+      border: 12px solid #fff;
+      box-shadow: inset 0 0 0 1px var(--line), var(--soft-shadow);
+      text-align: center;
+      font-weight: 950;
+    }
+
+    .music-pill {
+      position: fixed;
+      left: 28px;
+      bottom: 22px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 214px;
+      min-height: 58px;
+      padding: 8px 14px 8px 9px;
+      border: 1px solid rgba(255,255,255,.9);
+      border: 0;
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 14px 30px rgba(6, 21, 45, .16);
+      overflow: hidden;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+      cursor: pointer;
+    }
+
+    .music-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .music-pill.is-playing {
+      outline: 3px solid rgba(94,208,176,.28);
+    }
+
+    .trail-dot {
+      position: fixed;
+      z-index: 171;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255,255,255,.92), rgba(255,255,255,.22) 36%, rgba(94,208,176,.22) 72%),
+        rgba(105,173,255,.24);
+      border: 1px solid rgba(220,244,255,.55);
+      box-shadow: 0 0 18px rgba(105,173,255,.22);
+      animation: trailFade .75s ease-out forwards;
+    }
+
+    @keyframes trailFade {
+      to { opacity: 0; transform: translateY(-18px) scale(1.8); }
+    }
+
+    .music-icon {
+      flex: 0 0 30px;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 12px;
+    }
+
+    .music-text {
+      min-width: 174px;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .music-text strong {
+      display: block;
+    }
+
+    .back-home-button {
+      position: fixed;
+      right: 30px;
+      bottom: 28px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 0;
+      max-width: none;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      color: var(--ink);
+      background: transparent;
+      box-shadow: none;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(.96);
+      cursor: pointer;
+      transition: opacity .2s ease, transform .2s ease, filter .2s ease;
+    }
+
+    .back-home-button.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .back-home-button:hover {
+      filter: saturate(1.08);
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    footer {
+      padding: 28px 24px 84px;
+      color: var(--muted);
+      background: var(--section);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        flex: 1 1 auto;
+        width: auto;
+        justify-content: flex-start;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 0 0 4px;
+        font-size: 14px;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+      .nav::-webkit-scrollbar { display: none; }
+      .site-header {
+        min-height: 70px;
+        padding-right: clamp(20px, 4vw, 42px);
+        padding-left: clamp(20px, 4vw, 42px);
+      }
+      .brand {
+        gap: 10px;
+        font-size: clamp(19px, 2.2vw, 24px);
+      }
+      .brand-dot {
+        width: 11px;
+        height: 11px;
+        box-shadow: 0 0 0 7px rgba(36,99,235,.08);
+      }
+      .hero {
+        grid-template-columns: minmax(260px, .9fr) minmax(330px, 410px);
+        grid-template-rows: auto auto minmax(0, 1fr);
+        gap: 20px;
+        min-height: 100svh;
+        padding-right: 34px;
+        padding-left: 34px;
+      }
+      .hero-panel {
+        width: min(100%, 410px);
+        margin-top: 12px;
+      }
+      .profile-card {
+        padding: 22px;
+      }
+      .visitor-pill {
+        grid-column: 2;
+        justify-self: end;
+        margin-top: clamp(48px, 8.8vh, 86px);
+      }
+      .about-grid { grid-template-columns: repeat(2, 1fr); }
+      .internship-grid,
+      .projects-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .internship-card { min-height: auto; }
+      .feature-project { min-height: auto; }
+      .site-header { color: var(--ink); background: rgba(255,255,255,.74); backdrop-filter: blur(16px); }
+      .music-pill {
+        left: 18px;
+        bottom: 18px;
+        width: 52px;
+        min-height: 52px;
+        padding: 7px;
+      }
+      .music-text {
+        display: none;
+      }
+      .music-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+      .back-home-button {
+        right: 18px;
+        bottom: 18px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner,
+      .section,
+      .contact-inner {
+        width: min(100% - 28px, var(--max));
+      }
+      .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+      }
+      .site-header {
+        min-height: 96px;
+        padding: 10px 14px 12px;
+      }
+      .brand {
+        width: 100%;
+        justify-content: center;
+        font-size: clamp(22px, 5.4vw, 30px);
+      }
+      .nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: clamp(20px, 6vw, 34px);
+        padding: 0 6px 3px;
+      }
+      .nav a {
+        flex: 0 0 auto;
+        font-size: clamp(15px, 4vw, 18px);
+        line-height: 1.15;
+      }
+      .hero {
+        display: flex;
+        min-height: 700px;
+        padding: 122px 18px 74px;
+        align-items: center;
+        justify-content: center;
+      }
+      .sun-badge {
+        position: absolute;
+        left: 20px;
+        top: 102px;
+      }
+      .visitor-pill {
+        position: absolute;
+        display: flex;
+        top: 104px;
+        right: 16px;
+        padding: 8px 12px;
+        font-size: 13px;
+        margin: 0;
+      }
+      .profile-card {
+        max-width: calc(100vw - 36px);
+        padding: 26px 22px;
+      }
+      h1 { font-size: clamp(44px, 14vw, 62px); }
+      .hero-stats,
+      .metric-grid,
+      .feature-metrics,
+      .about-grid,
+      .school-card {
+        grid-template-columns: 1fr;
+      }
+      .school-card {
+        align-items: start;
+      }
+      .period {
+        white-space: normal;
+      }
+      .section {
+        padding: 72px 0;
+      }
+      .education-panel,
+      .feature-project,
+      .side-project,
+      .contact-card {
+        padding: 24px;
+      }
+      .feature-project h3 {
+        max-width: calc(100% - 82px);
+      }
+      .project-avatar {
+        top: 24px;
+        right: 24px;
+        width: 58px;
+        height: 58px;
+        border-width: 4px;
+        font-size: 25px;
+      }
+      .identity-card {
+        min-height: auto;
+      }
+      .music-pill,
+      .music-pill:hover,
+      .music-pill.is-playing { width: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#home"><span class="brand-dot"></span>张菡恩</a>
+      <nav class="nav" aria-label="主导航">
+        <a class="active" href="#home">首页</a>
+        <a href="#about">关于我</a>
+        <a href="#experience">教育/实习经历</a>
+        <a href="#projects">项目经历</a>
+        <a href="#contact">联系方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="bubble-field" aria-hidden="true">
+        <span style="--x: 8%; --size: 10px; --drift: 24px; --duration: 9s; --delay: -1s;"></span>
+        <span style="--x: 15%; --size: 18px; --drift: -34px; --duration: 12s; --delay: -5s;"></span>
+        <span style="--x: 29%; --size: 8px; --drift: 28px; --duration: 10s; --delay: -3s;"></span>
+        <span style="--x: 38%; --size: 14px; --drift: -34px; --duration: 13s; --delay: -8s;"></span>
+        <span style="--x: 52%; --size: 22px; --drift: 28px; --duration: 15s; --delay: -2s;"></span>
+        <span style="--x: 57%; --size: 9px; --drift: -28px; --duration: 11s; --delay: -6s;"></span>
+        <span style="--x: 72%; --size: 16px; --drift: 36px; --duration: 14s; --delay: -4s;"></span>
+        <span style="--x: 79%; --size: 11px; --drift: -38px; --duration: 12s; --delay: -9s;"></span>
+        <span style="--x: 89%; --size: 20px; --drift: 18px; --duration: 16s; --delay: -7s;"></span>
+      </div>
+      <div class="cursor-trail-layer" aria-hidden="true"></div>
+      <div class="hero-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button class="sun-badge" type="button" aria-label="切换视觉主题">☼</button>
+      <div class="visitor-pill" aria-label="访问计数">
+        已有 <strong id="visitorCount">1,457</strong> 人来访问过
+      </div>
+      <aside class="hero-panel">
+        <div class="profile-card">
+          <p class="profile-pill hello">👋 Hi，我是 Zhang Han'en</p>
+          <h1 id="heroTitle">张菡恩</h1>
+          <div class="school-lines">
+            <span>澳门科技大学（本科） · 新闻传播专业</span>
+            <span>意向岗位：剪辑实习生 · 可立即到岗</span>
+          </div>
+          <div class="hero-chips">
+            <span>剪辑实习生</span>
+            <span>内容运营</span>
+            <span>AI素材生成</span>
+            <span>数据复盘</span>
+          </div>
+          <div class="metric-grid hero-stats">
+            <div class="hero-stat"><strong>立即</strong><span>到岗</span></div>
+            <div class="hero-stat"><strong>100w+</strong><span>内容曝光</span></div>
+            <div class="hero-stat"><strong>6个月+</strong><span>稳定实习</span></div>
+          </div>
+          <p class="hero-note">欢迎来到我的个人网站！我喜欢把产品卖点、镜头节奏、AI素材和数据反馈串成一条能持续产出的内容链路。</p>
+        </div>
+      </aside>
+      <a class="scroll-cue" href="#about"><span>向下探索</span><b>⌄</b></a>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <p class="section-eyebrow">ABOUT ME</p>
+      <h2 class="section-title" id="aboutTitle">关于我</h2>
+      <div class="about-grid">
+        <article class="identity-card">
+          <div class="emoji">🎬</div>
+          <h3>短视频剪辑</h3>
+          <p class="role-label">剪辑执行手</p>
+          <p>熟悉剪映、Pr、DaVinci，能完成字幕包装、BGM匹配、转场衔接、节奏卡点、封面输出和多平台发布适配。</p>
+        </article>
+        <article class="identity-card">
+          <div class="emoji">📱</div>
+          <h3>新媒体运营</h3>
+          <p class="role-label">内容矩阵搭建</p>
+          <p>负责视频号与抖音运营，围绕核心卖点和消费场景完成选题策划、封面制作、文案撰写与 A/B 测试。</p>
+        </article>
+        <article class="identity-card">
+          <div class="emoji">🤖</div>
+          <h3>AI 探索</h3>
+          <p class="role-label">素材效率提升</p>
+          <p>使用即梦 AI、小云雀、Codex、GPT、Gemini 辅助补齐产品场景素材，提升内容更新频率与创意探索效率。</p>
+        </article>
+        <article class="identity-card">
+          <div class="emoji">📊</div>
+          <h3>数据复盘</h3>
+          <p class="role-label">增长迭代意识</p>
+          <p>关注播放量、点击率、完播率、3 秒跳出率和互动率，能据此调整前 3 秒钩子、标题、封面与剪辑节奏。</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="soft-band">
+      <section class="section" id="experience" aria-labelledby="experienceTitle">
+        <p class="section-eyebrow">EDUCATION & INTERNSHIP</p>
+        <h2 class="section-title" id="experienceTitle">教育 / 实习经历</h2>
+        <div class="panels">
+          <article class="education-panel">
+            <div class="panel-head">
+              <div class="emoji">🎓</div>
+              <h3>教育经历</h3>
+            </div>
+            <div class="school-card">
+              <div class="logo-bubble">MUST</div>
+              <div>
+                <h4>澳门科技大学（本科）</h4>
+                <p>新闻传播专业 · GPA 3.4/4.0</p>
+                <div class="school-tags">
+                  <span>摄影 A</span>
+                  <span>传播学概论 A-</span>
+                  <span>广告学 A</span>
+                  <span>公关关系学 A-</span>
+                  <span>雅思 6.5</span>
+                  <span>SPSS</span>
+                  <span>Pr / Ps / DaVinci</span>
+                  <span>Codex / GPT / Gemini</span>
+                </div>
+              </div>
+              <div class="period">2024.09 - 2028.06</div>
+            </div>
+          </article>
+
+          <article class="education-panel">
+            <div class="panel-head">
+              <div class="emoji">💼</div>
+              <h3>实习经历 · 3段经历</h3>
+            </div>
+            <div class="internship-grid">
+              <article class="internship-card">
+                <h4>汕头市欧迪妮内衣有限公司</h4>
+                <p>新媒体运营 · 500人规模</p>
+                <span class="date">2025.07 - 2026.05</span>
+                <ul>
+                  <li>负责视频号和抖音内容运营，完成选题、封面、文案和发布适配。</li>
+                  <li>搭建爆款文案 SOP，同类型视频浏览量较优化前提升 30%。</li>
+                  <li>累计产出抖音 122 条、视频号 200 条，曝光 100w+，点赞 10w+。</li>
+                  <li>基于后台数据复盘低效视频，用户转化率提高 20%。</li>
+                </ul>
+              </article>
+              <article class="internship-card">
+                <h4>珠海美茵护理用品有限公司</h4>
+                <p>剪辑实习生 · 500人规模</p>
+                <span class="date">2025.12 - 2026.02</span>
+                <ul>
+                  <li>协助抖音直播主播完成脚本撰写，并用 GPT、Claude 优化话术。</li>
+                  <li>累计产出主播脚本 100+ 条，协助主播售卖 GMV 超过 1000w+。</li>
+                  <li>负责产品拍摄脚本、拍摄、剪辑全流程，累计产出信息流视频 300 条。</li>
+                </ul>
+              </article>
+              <article class="internship-card">
+                <h4>四川一茉文化传媒有限公司</h4>
+                <p>市场部实习生</p>
+                <span class="date">2025.05 - 2025.07</span>
+                <ul>
+                  <li>参与 1w+ 人大型活动现场执行，协助接待、引导、沟通与流程衔接。</li>
+                  <li>累计参与 12 场活动环节，沉淀现场图文/视频素材 150 组。</li>
+                  <li>协助直播后台回复与现场沟通，活动运营效率提升 40%。</li>
+                  <li>活动后剪辑发布并二创测试流量，相比一创浏览量增长 55%。</li>
+                </ul>
+              </article>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="projects" aria-labelledby="projectsTitle">
+      <p class="section-eyebrow">PROJECTS</p>
+      <h2 class="section-title" id="projectsTitle">项目经历</h2>
+      <div class="projects-grid">
+        <article class="project-card feature-project">
+          <div class="project-icon">🚗</div>
+          <div class="project-avatar" aria-hidden="true">🎞️</div>
+          <h3>领克汽车动画制作：汽车产品 MG 动效宣传片</h3>
+          <p>个人作品集项目 · 2025.06 · 产品卖点转译 & 关键帧动效</p>
+          <div class="project-stats feature-metrics">
+            <span><strong>82s</strong>横版宣传片</span>
+            <span><strong>6+</strong>核心卖点</span>
+            <span><strong>MG</strong>关键帧动效</span>
+          </div>
+          <ul>
+            <li>围绕颜值、补能、续航、动力、智能驾驶、安全等核心卖点，搭建“地图导航主线 + 多场景卖点展示”的内容框架。</li>
+            <li>将产品功能转化为城市通勤、长途公路、山地越野、智能避障、雨夜安全等可感知场景。</li>
+            <li>独立整理汽车 PNG、插画背景、地图路线、人物元素、HUD 科技贴纸及音效素材。</li>
+            <li>使用剪映完成实车抠图、画面分层、车辆移动、背景横移、路线生成、识别框、雨天氛围与文字卖点弹出。</li>
+          </ul>
+          <a class="project-button" href="https://canva.link/l1zvqs7pu73d64s" target="_blank" rel="noreferrer">📕 前往我的作品集 →</a>
+        </article>
+
+        <div class="project-stack">
+          <article class="project-card side-project">
+            <p class="kicker">CASE</p>
+            <div class="project-icon">🎞️</div>
+            <h3>短视频内容矩阵</h3>
+            <p>围绕产品卖点、消费场景和平台反馈搭建内容 SOP，完成“案例蒸馏 - 结构拆解 - 卖点转译 - AI生成 - 人工优化”的循环。</p>
+            <div class="tag-row">
+              <span>抖音</span><span>视频号</span><span>封面</span><span>A/B测试</span>
+            </div>
+          </article>
+          <article class="project-card side-project">
+            <p class="kicker">VIBE</p>
+            <div class="project-icon">⚡</div>
+            <h3>剪辑工具箱</h3>
+            <p>Pr、剪映、DaVinci、Ps、即梦 AI、小云雀、Codex、GPT、Gemini、SPSS。能从脚本、素材到发布复盘独立推进。</p>
+            <div class="tag-row">
+              <span>Pr</span><span>剪映</span><span>DaVinci</span><span>AI素材</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-inner">
+        <p class="section-eyebrow">LET'S CONNECT</p>
+        <h2 class="section-title" id="contactTitle">联系我</h2>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>联系方式</h3>
+            <div class="contact-row">
+              <div class="contact-icon">📍</div>
+              <div><p>状态</p><strong>立即到岗 / 实习六个月以上</strong></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">✉️</div>
+              <div><p>邮箱</p><a href="mailto:2467537098@qq.com">2467537098@qq.com</a></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">📞</div>
+              <div><p>手机 / 微信</p><a href="tel:15017234555">150-1723-4555</a></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">📕</div>
+              <div><p>作品集</p><a href="https://canva.link/l1zvqs7pu73d64s" target="_blank" rel="noreferrer">Canva 作品集 →</a></div>
+            </div>
+          </article>
+          <article class="contact-card">
+            <h3>微信联系</h3>
+            <p>手机与微信同号，欢迎沟通剪辑实习、短视频内容、信息流素材和新媒体运营相关机会。</p>
+            <div class="qr-standin">
+              微信同号<br>150-1723-4555
+            </div>
+            <div class="skill-cloud">
+              <span>可立即到岗</span>
+              <span>一周 5 天</span>
+              <span>六个月以上</span>
+              <span>剪辑实习生</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="music-pill" id="musicPill" type="button" aria-label="音乐控制">
+    <span class="music-icon" id="musicIcon">▶</span>
+    <span class="music-text">
+      <strong>和 Han'en 一起听歌</strong>
+      <span>点击开始，播放后可暂停</span>
+    </span>
+  </button>
+  <button class="back-home-button" type="button" id="backHome" aria-label="返回顶部">⌂ <span>点我返回主页</span></button>
+
+  <footer>
+    © 2026 张菡恩 Space · Resume Portfolio · Static site ready for GitHub Pages / Netlify / Vercel.
+  </footer>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const navLinks = [...document.querySelectorAll('.nav a')];
+    const sections = navLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+    function updateHeader() {
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
+      document.querySelector('.scroll-cue')?.classList.toggle('is-hidden', window.scrollY > 90);
+      document.getElementById('backHome')?.classList.toggle('is-visible', window.scrollY > 360);
+      const current = sections.reduce((active, section) => {
+        return section.offsetTop - 110 <= window.scrollY ? section : active;
+      }, sections[0]);
+      navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${current.id}`));
+    }
+
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+
+    const visitorCount = document.getElementById('visitorCount');
+    const key = 'zhangen-space-visits';
+    const visits = Number(localStorage.getItem(key) || '1457') + 1;
+    localStorage.setItem(key, String(visits));
+    visitorCount.textContent = visits.toLocaleString('en-US');
+
+    document.querySelector('.sun-badge').addEventListener('click', () => {
+      document.body.classList.toggle('night');
+    });
+
+    document.getElementById('backHome').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const musicPill = document.getElementById('musicPill');
+    const musicIcon = document.getElementById('musicIcon');
+    let playing = false;
+    musicPill.addEventListener('click', () => {
+      playing = !playing;
+      musicPill.classList.toggle('is-playing', playing);
+      musicIcon.textContent = playing ? 'Ⅱ' : '▶';
+    });
+
+    const trailLayer = document.querySelector('.cursor-trail-layer');
+    let lastTrail = 0;
+    window.addEventListener('pointermove', (event) => {
+      const now = Date.now();
+      if (!trailLayer || now - lastTrail < 90 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      lastTrail = now;
+      const dot = document.createElement('span');
+      dot.className = 'trail-dot';
+      dot.style.left = `${event.clientX - 5}px`;
+      dot.style.top = `${event.clientY - 5}px`;
+      trailLayer.appendChild(dot);
+      dot.addEventListener('animationend', () => dot.remove(), { once: true });
+    }, { passive: true });
+  </script>
+</body>
+</html>
